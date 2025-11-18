@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Braddy the pentestaa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #007bff;
+        }
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        #home {
+            padding-top: 8rem;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        #home img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        #home h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        #home p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        .resume-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .resume-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .resume-item:hover {
+            transform: translateY(-5px);
+        }
+        .resume-item h3 {
+            color: #007bff;
+            margin-bottom: 1rem;
+        }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .skill-tag {
+            background: #007bff;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+        }
+        .projects-grid, .challenges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        .project-card, .challenge-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .project-card:hover, .challenge-card:hover {
+            transform: translateY(-10px);
+        }
+        .project-card img, .challenge-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+        .card-body h3 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .tech {
+            background: #e9ecef;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        .contact-item i {
+            font-size: 3rem;
+            color: #007bff;
+            margin-bottom: 1rem;
+        }
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: inherit;
+        }
+        @media (max-width: 768px) {
+            #home h1 { font-size: 2.5rem; }
+            #home p { font-size: 1.2rem; }
+            section { padding: 3rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#challenges">Lab Challenges</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <img src="C:\xampp\htdocs\images\Screenshot_2025_1030_124427~2[1].jpg" >
+        <h1>BRADLEY KIBET</h1>
+        <p>Cybersecurity Enthusiast and a software Developer<br>Turning vulnerabilities into opportunities | CTF Competitor | Building secure apps</p>
+        <a href="#contact" class="btn">Get In Touch</a>
+    </section>
+
+    <section id="resume">
+        <h2>Resume</h2>
+        <div class="resume-grid">
+            <div class="resume-item">
+                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                <p><strong>B.S. Computer Security and forensics</strong><br>Jaramogi Oginga Odinga University of Science and Technology, 2022 - 2026<br>GPA: 3.8/4.0</p>
+            </div>
+            <div class="resume-item">
+                <h3><i class="fas fa-briefcase"></i> Experience</h3>
+                <p><strong>Computer security and forensics attachee</strong><br>Kenya Bureau of Standards(KEBS), June-August 2025<br>• Conducted vulnerability assessments<br>• Developed secure APIs<br>.performed penetration testing<br>.performed steganography and data recovery</p>
+                <p><strong>Freelance Developer</strong><br>2024 - Present<br>• Built 3+ client websites</p>
+            </div>
+            <div class="resume-item">
+                <h3><i class="fas fa-certificate"></i> Certifications</h3>
+                <ul>
+                    <li>Expecting the first ethical hacker certification from cisco</li>
+                    
+                </ul>
+            </div>
+            <div class="resume-item">
+                <h3><i class="fas fa-tools"></i> Skills</h3>
+                <div class="skills-list">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">React</span>
+                    <span class="skill-tag">Node.js</span>
+                    <span class="skill-tag">Docker</span>
+                    <span class="skill-tag">Burp Suite</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">Git</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" style="background: #f8f9fa;">
+        <h2>Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="E-Commerce">
+                <div class="card-body">
+                    <h3>E-Commerce Platform</h3>
+                    <p>Full-stack app with secure payments and user auth.</p>
+                    <div class="tech-stack">
+                        <span class="tech">React</span>
+                        <span class="tech">Node.js</span>
+                        <span class="tech">MongoDB</span>
+                    </div>
+                    <a href="https://github.com/Bradley-005/ecommerce" target="_blank">GitHub</a> | <a href="#" target="_blank">Live Demo</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1517433456452-df4d5d5b4d3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="CTF Bot">
+                <div class="card-body">
+                    <h3>Automated CTF Solver</h3>
+                    <p>Python bot for solving crypto and web challenges.</p>
+                    <div class="tech-stack">
+                        <span class="tech">Python</span>
+                        <span class="tech">Requests</span>
+                        <span class="tech">Crypto Libs</span>
+                    </div>
+                    <a href="https://github.com/Bradley-005/ctf-bot" target="_blank">GitHub</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Finance Tracker">
+                <div class="card-body">
+                    <h3>Personal Finance Tracker</h3>
+                    <p>Mobile app for expense tracking with ML predictions.</p>
+                    <div class="tech-stack">
+                        <span class="tech">Flutter</span>
+                        <span class="tech">Firebase</span>
+                        <span class="tech">TensorFlow Lite</span>
+                    </div>
+                    <a href="https://github.com/Bradley-005/finance-tracker" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="challenges">
+        <h2>Lab Challenges & CTFs</h2>
+        <div class="challenges-grid">
+            <div class="challenge-card">
+                <img src="https://via.placeholder.com/400x200/007bff/white?text=SQL+Injection+Exploit" alt="SQLi">
+                <div class="card-body">
+                    <h3>TryHackMe: SQL Injection</h3>
+                    <p><strong>Problem:</strong> Extract admin hash from vulnerable login form.</p>
+                    <p><strong>Approach:</strong> Union-based injection with manual payloads, then sqlmap automation.</p>
+                    <p><strong>Tools:</strong> Burp Suite, sqlmap, Hashcat</p>
+                    <p><strong>Key Lessons:</strong> Always sanitize user inputs; prepared statements prevent this.</p>
+                </div>
+            </div>
+            <div class="challenge-card">
+                <img src="https://via.placeholder.com/400x200/e74c3c/white?text=Buffer+Overflow" alt="Buffer Overflow">
+                <div class="card-body">
+                    <h3>PicoCTF: Buffer Overflow Basics</h3>
+                    <p><strong>Problem:</strong> Overflow stack to execute shellcode and read flag.</p>
+                    <p><strong>Approach:</strong> Pattern generation, cyclic offsets, ROP chain.</p>
+                    <p><strong>Tools:</strong> GDB, pwntools</p>
+                    <p><strong>Key Lessons:</strong> Understand stack layout; ASLR/NX mitigations.</p>
+                </div>
+            </div>
+            <div class="challenge-card">
+                <img src="https://via.placeholder.com/400x200/27ae60/white?text=XSS+Payload" alt="XSS">
+                <div class="card-body">
+                    <h3>HackTheBox: XSS Challenge</h3>
+                    <p><strong>Problem:</strong> Steal admin cookie via reflected XSS.</p>
+                    <p><strong>Approach:</strong> Polyglot payload, bypass filters with encoding.</p>
+                    <p><strong>Tools:</strong> Browser DevTools, Beef Framework</p>
+                    <p><strong>Key Lessons:</strong> Content-Security-Policy (CSP) is crucial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: #f8f9fa;">
+        <h2>Contact Me</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p><a href="mailto:bradleykibet007@gmail.com">bradleykibet007@gmail.com</a></p>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-linkedin"></i>
+                <h3>LinkedIn</h3>
+                <p><a href="https://www.linkedin.com/feed/" target="_blank">linkedin.com/in/braddy</a></p>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-github"></i>
+                <h3>GitHub</h3>
+                <p><a href="https://github.com/Bradley-005" target="_blank">github.com/braddy</a></p>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <h3>Phone</h3>
+                <p><a href="tel:+254794796602">+254 947-96602</a></p>
+            </div>
+        </div>
+        <div style="max-width: 600px; margin: 3rem auto 0;">
+            <form class="contact-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST"> <!-- Replace with your Formspree ID for free form handling -->
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; background: #007bff; color: white; border: none;">Send Message</button>
+            </form>
+        </div>
+    </section>
+</body>
+</html>                                                                         
